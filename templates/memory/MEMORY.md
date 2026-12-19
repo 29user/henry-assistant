@@ -1,0 +1,10 @@
+- [Assistant setup](assistant-setup.md) — tmux + launchd deploy, fixed session id, where to look when debugging
+- [First-run dialogs](first-run-dialogs.md) — a new flag or plugin can open a dialog that blocks Telegram; first start with the owner attached
+- [Restarting](restarting.md) — how to restart safely, what a restart applies, what Remote Control is for
+- [One Telegram poller](one-telegram-poller.md) — one poller per bot token; the plugin is enabled only for this session
+- [Worker pattern](worker-pattern.md) — self-contained briefs, /goal file, verify the result yourself
+- [No 2FA relay](no-2fa-relay.md) — never relay codes or passwords across sessions; the owner logs in in person
+- [One yes per plan](one-yes-per-plan.md) — one approval covers the announced plan; hard limits still need consent
+- [Keep owner informed](keep-owner-informed.md) — report worker and deploy progress without being asked
+- [Follow owner spec](follow-owner-spec.md) — execute the stated scope literally; ask on blockers
+- [Check it ran](check-it-ran.md) — make sure a check really executed before reporting "0 errors"

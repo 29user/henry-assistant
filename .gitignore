@@ -1,0 +1,27 @@
+# Local configuration and secrets
+config.env
+.env
+.env.*
+*.token
+.telegraph.json
+.scan-denylist
+
+# Assistant state (if you ever run it from a checkout)
+.session-id
+logs/
+uploads/
+uploads-tmp/
+work/
+*.jsonl
+*.bak.*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# OS / editors
+.DS_Store
+*.swp
+.idea/
+.vscode/

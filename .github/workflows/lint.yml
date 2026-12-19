@@ -1,0 +1,19 @@
+name: lint
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: shellcheck install.sh uninstall.sh bin/*.sh scripts/*.sh
+      - name: python syntax
+        run: python3 -m py_compile bin/stt.py bin/telegraph.py
+      - name: install dry run
+        run: HOME="$(mktemp -d)" ./install.sh --dry-run --no-load
+      - name: secret and personal-data scan
+        run: scripts/scan.sh
