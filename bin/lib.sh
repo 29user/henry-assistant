@@ -134,23 +134,14 @@ notify_owner() {
 msg() {
   local key="$1" arg="${2:-}"
   case "$ASSISTANT_LANG:$key" in
-    ru:poller) printf '⚠️ %s не слушает Telegram уже 5+ минут (скорее всего ждёт ввода в терминале). Нужно: tmux attach -t %s' "$ASSISTANT_NAME" "$TMUX_SESSION" ;;
     *:poller) printf '⚠️ %s has not been listening to Telegram for 5+ minutes (probably waiting for input in the terminal). Run: tmux attach -t %s' "$ASSISTANT_NAME" "$TMUX_SESSION" ;;
-    ru:stuck) printf '⚠️ %s не отвечает: %s. Посмотри: tmux attach -t %s (скорее всего нужен /login или висит окно).' "$ASSISTANT_NAME" "$arg" "$TMUX_SESSION" ;;
     *:stuck) printf '⚠️ %s is not responding: %s. Check: tmux attach -t %s (most likely /login is needed or a dialog is open).' "$ASSISTANT_NAME" "$arg" "$TMUX_SESSION" ;;
-    ru:auth) printf 'на экране ошибка входа Claude' ;;
     *:auth) printf 'the terminal shows a Claude login error' ;;
-    ru:stale) printf 'промпт отправлен %s мин назад, ответа нет' "$arg" ;;
     *:stale) printf 'a scheduled prompt was sent %s min ago and got no reaction' "$arg" ;;
-    ru:screen) printf 'Экран:' ;;
     *:screen) printf 'Screen:' ;;
-    ru:sweep) printf 'Почасовой обход: прочитай %s/prompts/sweep-prompt.md и выполни.' "$ASSISTANT_DIR" ;;
     *:sweep) printf 'Hourly sweep: read %s/prompts/sweep-prompt.md and do what it says.' "$ASSISTANT_DIR" ;;
-    ru:brief) printf 'Утренний бриф: прочитай %s/prompts/brief-prompt.md и выполни.' "$ASSISTANT_DIR" ;;
     *:brief) printf 'Morning brief: read %s/prompts/brief-prompt.md and do what it says.' "$ASSISTANT_DIR" ;;
-    ru:evening) printf 'Вечерний обход: прочитай %s/prompts/evening-prompt.md и выполни.' "$ASSISTANT_DIR" ;;
     *:evening) printf 'Evening recap: read %s/prompts/evening-prompt.md and do what it says.' "$ASSISTANT_DIR" ;;
-    ru:stopped) printf '%s остановился, перезапуск через %s сек (Ctrl-C чтобы выйти)' "$ASSISTANT_NAME" "$arg" ;;
     *:stopped) printf '%s stopped, restarting in %s s (Ctrl-C to quit)' "$ASSISTANT_NAME" "$arg" ;;
   esac
 }

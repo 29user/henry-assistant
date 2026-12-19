@@ -4,7 +4,6 @@
 
 Henry is not a new agent framework. It is a small set of shell scripts, prompt templates and hard-won operating rules that turn one long-lived [Claude Code](https://claude.com/claude-code) session into an always-on assistant: you message a Telegram bot from your phone, the session on your Mac does the work, starts other Claude Code sessions for the big jobs, and reports back.
 
-[Русская версия](README.ru.md)
 
 ## What it does
 
@@ -121,7 +120,7 @@ All settings are in `config.env` ([example](config.env.example)). The important 
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `ASSISTANT_NAME`, `ASSISTANT_SLUG` | `Henry`, `henry` | Persona name; tmux session and job names. |
-| `ASSISTANT_LANG` | `en` | Language of the templates and alerts (`en`, `ru`). |
+| `ASSISTANT_LANG` | `en` | Language of the templates and alerts (only `en` ships; add `templates/<lang>/` for more). The assistant still replies in the language you write in. |
 | `ASSISTANT_DIR`, `PROJECTS_DIR` | `~/Claude/henry`, `~/Claude` | The assistant's home; where your projects live. |
 | `TELEGRAM_CHAT_ID` | empty | Who gets watchdog alerts. Empty means the first allowlisted user. |
 | `PERMISSION_MODE` | `bypassPermissions` | See the security model below. |
@@ -211,7 +210,7 @@ No. It is an independent project that uses Claude Code and the official Telegram
 
 ```
 bin/              runtime scripts (copied to ASSISTANT_DIR/bin by install.sh)
-templates/en|ru/  CLAUDE.md, prompts, tracking files
+templates/en/     CLAUDE.md, prompts, tracking files
 templates/memory/ starter memory notes
 docs/linux.md     systemd notes
 scripts/scan.sh   secret and personal-data scan for contributors

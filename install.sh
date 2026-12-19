@@ -68,7 +68,7 @@ HENRY_CONFIG="$CONFIG"
 [ "$ASSISTANT_DIR" != "$REPO" ] || die "ASSISTANT_DIR must not be this checkout. Set ASSISTANT_DIR in config.env."
 case "$ASSISTANT_DIR" in /*) ;; *) die "ASSISTANT_DIR must be an absolute path (got: $ASSISTANT_DIR)" ;; esac
 grep -Eq '^[a-z0-9][a-z0-9-]*$' <<<"$ASSISTANT_SLUG" || die "ASSISTANT_SLUG must match [a-z0-9-]+ (got: $ASSISTANT_SLUG)"
-[ -d "$REPO/templates/$ASSISTANT_LANG" ] || die "ASSISTANT_LANG=$ASSISTANT_LANG: no templates/$ASSISTANT_LANG (use en or ru)"
+[ -d "$REPO/templates/$ASSISTANT_LANG" ] || die "ASSISTANT_LANG=$ASSISTANT_LANG: no templates/$ASSISTANT_LANG (only en ships)"
 for v in SWEEP_DAY_FROM SWEEP_DAY_TO SWEEP_HOUR_FROM SWEEP_HOUR_TO SWEEP_MINUTE BRIEF_HOUR BRIEF_MINUTE EVENING_HOUR EVENING_MINUTE WATCHDOG_STALE_MINUTES RESTART_DELAY; do
   grep -Eq '^[0-9]+$' <<<"${!v}" || die "$v must be a number (got: ${!v})"
 done
