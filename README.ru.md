@@ -25,7 +25,7 @@ Henry — не фреймворк. Это несколько shell-скрипт�
 ## Быстрый старт
 
 ```sh
-git clone https://github.com/<you>/henry.git && cd henry
+git clone https://github.com/29user/henry-assistant.git && cd henry-assistant
 cp config.env.example config.env      # имя, язык (ASSISTANT_LANG="ru"), пути, расписание
 ./install.sh --dry-run                # посмотреть, что будет сделано
 ./install.sh

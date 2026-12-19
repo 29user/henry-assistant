@@ -79,7 +79,7 @@ The machine has to stay on. On a laptop, Henry keeps it awake with `caffeinate` 
 ## Quickstart
 
 ```sh
-git clone https://github.com/<you>/henry.git && cd henry
+git clone https://github.com/29user/henry-assistant.git && cd henry-assistant
 cp config.env.example config.env      # then edit: name, language, paths, schedule
 ./install.sh --dry-run                # see what it will do
 ./install.sh
